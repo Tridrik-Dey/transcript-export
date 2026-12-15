@@ -118,17 +118,23 @@ meeting notes
 
 ## Step 6: Notes for certification
 
-Paste this into the **Notes for certification** box, so the testers know how to try it:
+On the Submit page, choose **"Yes, I need to provide credentials, accounts, or other info"** and paste:
 ```
-How to test:
-1. Sign in to Microsoft 365 and open any Microsoft Teams meeting recording that has a transcript (the Stream viewer, URL like https://<tenant>-my.sharepoint.com/.../stream.aspx?id=...).
-2. Open the recording's "Transcript" panel.
-3. Click the Transcript export toolbar button (or press Alt+Shift+Y).
-4. A panel appears at the bottom right showing "Collecting X of N…"; when it finishes it shows "All N lines". Click "Copy text" or "Download .txt".
+No account is needed to test. The extension works on any page with the Teams/Stream transcript markup, so a public demo page is provided:
 
-On pages without a transcript the panel shows "Transcript not found. Open the recording's Transcript panel, then click Try again."
+QUICK TEST (no login):
+1. Open https://tridrik-dey.github.io/transcript-export/store/demo-recording.html (a fake recording page with a 240-line virtualized transcript, fictional content).
+2. Click the Transcript export toolbar button (or press Alt+Shift+Y).
+3. A panel at the bottom right shows "Collecting X of 240…" and then "All 240 lines · N characters" (about 20-30 seconds).
+4. Click "Copy text" (copies the full transcript) or "Download .txt" (saves "Product roadmap review.mp4 - transcript.txt").
 
-Permissions: only "activeTab" and "scripting". The content script is injected only on a user click / keyboard shortcut via chrome.scripting.executeScript. No host permissions, no remote code, no network requests, no data storage.
+REAL USE: open any Microsoft Teams meeting recording that has a transcript (Stream viewer, https://<tenant>-my.sharepoint.com/.../stream.aspx), open its Transcript panel and click the button. Same flow.
+
+On a page without a transcript the panel shows "Transcript not found. Open the recording's Transcript panel, then click Try again."
+
+Permissions: only activeTab and scripting. The bundled content.js is injected only after a user click / keyboard shortcut via chrome.scripting.executeScript. No host permissions, no remote code, no network requests, no data storage.
+
+Source code: https://github.com/Tridrik-Dey/transcript-export
 ```
 
 ## Step 7: Submit
