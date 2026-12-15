@@ -43,6 +43,26 @@ In the dashboard: **Microsoft Edge → Overview → Create new extension**, then
 - **Support contact details:** an email address you're happy to show publicly (a personal one or a new one just for this), or a website URL.
 - **Mature content:** No
 
+## Step 4b: Privacy
+
+**Single purpose**
+```
+Copies or downloads the full transcript of a Microsoft Teams / Stream meeting recording. It scrolls the recording's transcript panel, collects every line and offers Copy text / Download .txt.
+```
+
+**Permission justification: activeTab**
+```
+Gives access to the current tab only when the user clicks the toolbar button or presses the shortcut, so the extension can read the transcript shown on that recording page. No access to any site otherwise.
+```
+
+**Permission justification: scripting**
+```
+Used to inject the extension's own content script (content.js, included in the package) into the active tab after the user clicks, to read and scroll the transcript panel and show the result panel.
+```
+
+- **Remote code:** No. All code is in the package.
+- **Data usage:** don't tick any data type. Nothing is collected or transmitted; the transcript only goes to the user's clipboard or a downloaded file. Tick the certifications (not sold, not used for unrelated purposes, not used for creditworthiness).
+
 ## Step 5: Store listing (language: English)
 
 **Extension name** (comes from the package): `Transcript export`
