@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Transcript export",
+  "version": "1.2.0",
+  "description": "Copy or download the full transcript of a Microsoft Teams / Stream meeting recording.",
+  "permissions": ["activeTab", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Export transcript (Alt+Shift+Y)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+Y" },
+      "description": "Export the transcript of the current recording"
+    }
+  }
+}

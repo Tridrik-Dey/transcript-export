@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weekly sync: Q3 planning.mp4</title>
+<style>
+  body { font-family: "Segoe UI", sans-serif; margin: 0; display: flex; gap: 16px; padding: 16px; background: #f5f5f5; }
+  #player { flex: 1; height: 560px; background: #222; color: #aaa; display: flex; align-items: center; justify-content: center; }
+  #panel { width: 420px; background: #fff; border: 1px solid #ddd; }
+  #scrollToTargetTargetedFocusZone { height: 560px; overflow-y: auto; position: relative; }
+  .ms-List-cell { border-bottom: 1px solid #eee; padding: 6px 10px; box-sizing: border-box; }
+  .hdr { font-size: 12px; color: #555; }
+  .hdr span + span { margin-left: 8px; }
+  .evt p { display: inline; font-weight: 600; margin: 0; }
+</style>
+</head>
+<body>
+<!-- Decoy: makes window.transcript a DOM element, like the real page -->
+<div id="transcript" hidden>decoy</div>
+<div id="player">video player</div>
+<div id="panel">
+  <div id="scrollToTargetTargetedFocusZone" data-is-scrollable="true">
+    <div class="ms-List" role="list">
+      <div class="ms-List-surface"></div>
+    </div>
+  </div>
+</div>
+<script>
+// Fake Fluent UI virtualized list. Deliberately harsh:
+//  * spacer pages use an ESTIMATED row height (30px) that is much smaller
+//    than the real rows (≈45–150px), so fixed pixel scrolling skips rows;
+//  * only WINDOW rows are rendered at a time;
+//  * the list re-renders RERENDER_MS after the last scroll event.
+(function () {
+  const TOTAL = 180, WINDOW = 14, EST = 30, RERENDER_MS = 150;
+  // ?hole=N: row N renders as an empty placeholder forever (tests the give-up path).
+  // Test switches (query string):
+  //   ?hole=N               row N is an empty placeholder forever
+  //   ?gap=N                row N is never put in the DOM at all
+  //   ?late=N&lateMs=MS     row N shows an empty text field until MS after it was
+  //                         first rendered, then fills in (text fetched late)
+  const q = new URLSearchParams(location.search);
+  const num = (k, d) => (q.has(k) ? +q.get(k) : d);
+  //   ?pin=N                row N stays rendered at its own position even when far
+  //                         from the scroll window (like the active/playing entry)
+  const HOLE = num('hole', -1), GAP = num('gap', -1), LATE = num('late', -1), LATE_MS = num('lateMs', 8000);
+  const PIN = num('pin', -1);
+  let lateFirstSeen = 0, lateLoaded = false;
+
+  // Deterministic pseudo-random generator so expectations are stable.
+  let seed = 12345;
+  const rand = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+
+  const speakers = ['Speaker A', 'Speaker B', 'Speaker C', 'Dr. Émilie Rossi'];
+  const phrases = [
+    'No.', 'Have you had a chance to read the two documents?', 'Yes, I went through both of them last night.',
+    'I think the second one needs more detail on the budget.', 'Okay.', 'Let\'s come back to that later.',
+    'Can everyone see my screen?', 'The numbers for July look   much better\n than expected.',
+    'We should loop in the legal team before we sign anything.', 'Right, right.',
+    'I\'ll send the follow-up email after this call, with the action items and owners.',
+    'One more thing: the deadline moved to the 14th.', 'Sounds good to me.',
+  ];
+  const fmt = (s) => {
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return h ? `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}` : `${m}:${String(sec).padStart(2, '0')}`;
+  };
+
+  const rows = [];
+  let t = 1, prevSpeaker = null;
+  rows.push({ kind: 'event', name: 'Speaker A', action: 'started transcription' });
+  for (let i = 1; i < TOTAL - 1; i++) {
+    const speaker = rand() < 0.55 ? speakers[Math.floor(rand() * speakers.length)] : (prevSpeaker || speakers[0]);
+    const text = phrases[Math.floor(rand() * phrases.length)] + (rand() < 0.3 ? ' ' + phrases[Math.floor(rand() * phrases.length)] : '');
+    rows.push({ kind: 'line', speaker, timestamp: fmt(t), header: speaker !== prevSpeaker, text, height: 45 + Math.floor(rand() * 105) });
+    prevSpeaker = speaker;
+    t += 2 + Math.floor(rand() * 45);
+  }
+  rows.push({ kind: 'event', name: 'Speaker A', action: 'stopped transcription' });
+  rows[1].timestamp = '0:03';
+
+  // Exposed for the test harness only (namespaced to avoid page globals).
+  window.__fakeTranscriptData = rows;
+
+  const container = document.getElementById('scrollToTargetTargetedFocusZone');
+  const surface = container.querySelector('.ms-List-surface');
+
+  function cell(i) {
+    const r = rows[i];
+    const c = document.createElement('div');
+    c.className = 'ms-List-cell';
+    c.setAttribute('data-list-index', String(i));
+    c.setAttribute('data-automationid', 'ListCell');
+    const item = document.createElement('div');
+    item.setAttribute('role', 'listitem');
+    item.setAttribute('aria-setsize', String(TOTAL));
+    item.setAttribute('aria-posinset', String(i + 1));
+    c.appendChild(item);
+    if (i === HOLE) { c.style.minHeight = '60px'; return c; }
+    const pending = i === LATE && !lateLoaded;
+    if (pending && !lateFirstSeen) {
+      lateFirstSeen = Date.now();
+      setTimeout(() => {
+        lateLoaded = true;
+        const old = surface.querySelector(`[data-list-index="${i}"]`);
+        if (old) old.replaceWith(cell(i)); // fill in place, like a data update
+      }, LATE_MS);
+    }
+    if (r.kind === 'event') {
+      const ev = document.createElement('div');
+      ev.id = 'sub-entry-' + i;
+      ev.className = 'evt';
+      const p = document.createElement('p');
+      p.textContent = r.name;
+      ev.appendChild(p);
+      ev.appendChild(document.createTextNode(' ' + r.action));
+      item.appendChild(ev);
+      c.style.minHeight = '40px';
+    } else {
+      const wrap = document.createElement('div');
+      wrap.id = 'sub-entry-' + i;
+      if (r.header) {
+        const hdr = document.createElement('div');
+        hdr.className = 'hdr';
+        const s = document.createElement('span');
+        s.setAttribute('data-transcript-copy-field', 'speaker');
+        s.textContent = '  ' + r.speaker + ' ';
+        const ts = document.createElement('span');
+        ts.setAttribute('data-transcript-copy-field', 'timestamp');
+        ts.textContent = r.timestamp;
+        hdr.append(s, ts);
+        wrap.appendChild(hdr);
+      }
+      const tx = document.createElement('div');
+      tx.setAttribute('data-transcript-copy-field', 'text');
+      tx.textContent = pending ? '' : r.text;
+      wrap.appendChild(tx);
+      item.appendChild(wrap);
+      c.style.minHeight = r.height + 'px';
+    }
+    return c;
+  }
+
+  function spacer(count) {
+    const p = document.createElement('div');
+    p.className = 'ms-List-page';
+    p.style.height = (count * EST) + 'px';
+    return p;
+  }
+
+  function render() {
+    let start = Math.floor(container.scrollTop / EST) - 2;
+    start = Math.max(0, Math.min(TOTAL - WINDOW, start));
+    const end = start + WINDOW;
+    const page = document.createElement('div');
+    page.className = 'ms-List-page';
+    for (let i = start; i < end; i++) if (i !== GAP) page.appendChild(cell(i));
+    if (PIN >= 0 && (PIN < start || PIN >= end)) {
+      const pinned = document.createElement('div');
+      pinned.className = 'ms-List-page';
+      pinned.appendChild(cell(PIN));
+      if (PIN >= end) surface.replaceChildren(spacer(start), page, spacer(PIN - end), pinned, spacer(TOTAL - PIN - 1));
+      else surface.replaceChildren(spacer(PIN), pinned, spacer(start - PIN - 1), page, spacer(TOTAL - end));
+      return;
+    }
+    surface.replaceChildren(spacer(start), page, spacer(TOTAL - end));
+  }
+
+  let timer = null;
+  container.addEventListener('scroll', () => {
+    clearTimeout(timer);
+    timer = setTimeout(render, RERENDER_MS);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

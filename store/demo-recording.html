@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product roadmap review.mp4</title>
+<!-- Demo page for store screenshots. Fictional people and dialogue; uses the
+     same transcript markup as the real viewer so content.js runs for real. -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f3f3f6; color: #1b1b1f; height: 100vh; display: flex; flex-direction: column; }
+  header { height: 52px; background: #fff; border-bottom: 1px solid #e3e3ea; display: flex; align-items: center; padding: 0 20px; gap: 12px; font-size: 15px; }
+  header .dot { width: 26px; height: 26px; border-radius: 6px; background: linear-gradient(135deg, #7b61ff, #4f8bff); }
+  header .t { font-weight: 600; }
+  main { flex: 1; display: flex; gap: 18px; padding: 18px; min-height: 0; }
+  .left { flex: 1; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .video { flex: 1; border-radius: 10px; background: radial-gradient(circle at 30% 30%, #3b4a7a, #12152a 70%); position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; padding: 6px; }
+  .tile { border-radius: 8px; background: rgba(255,255,255,.06); display: flex; align-items: center; justify-content: center; }
+  .tile span { width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 26px; font-weight: 600; }
+  .play { position: absolute; left: 50%; top: 50%; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; background: rgba(0,0,0,.55); }
+  .play::after { content: ""; position: absolute; left: 29px; top: 21px; border-left: 24px solid #fff; border-top: 16px solid transparent; border-bottom: 16px solid transparent; }
+  .meta h1 { font-size: 20px; margin: 0 0 4px; font-weight: 600; }
+  .meta p { margin: 0; color: #5b5b66; font-size: 14px; }
+  .panel { width: 430px; background: #fff; border-radius: 10px; border: 1px solid #e3e3ea; display: flex; flex-direction: column; min-height: 0; }
+  .panel h2 { font-size: 16px; margin: 0; padding: 16px 18px 12px; border-bottom: 1px solid #ededf2; font-weight: 600; }
+  #scrollToTargetTargetedFocusZone { flex: 1; overflow-y: auto; }
+  .ms-List-cell { padding: 6px 18px 6px 64px; position: relative; font-size: 14px; line-height: 1.45; }
+  .ms-List-cell.first { padding-top: 14px; }
+  .av { position: absolute; left: 18px; top: 14px; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .hdr { font-size: 12.5px; color: #5b5b66; margin-bottom: 2px; }
+  .hdr [data-transcript-copy-field="speaker"] { font-weight: 600; color: #33333b; margin-right: 8px; }
+  .evt { padding: 12px 18px; color: #5b5b66; font-size: 13px; text-align: center; }
+  .evt p { display: inline; margin: 0; font-weight: 600; }
+</style>
+</head>
+<body>
+<header><div class="dot"></div><div class="t">Recordings</div></header>
+<main>
+  <div class="left">
+    <div class="video">
+      <div class="tile"><span style="background:#2e7d5b">MS</span></div>
+      <div class="tile"><span style="background:#8a4fd3">DO</span></div>
+      <div class="tile"><span style="background:#c2410c">PK</span></div>
+      <div class="tile"><span style="background:#1d6fd6">LB</span></div>
+      <div class="play"></div>
+    </div>
+    <div class="meta">
+      <h1>Product roadmap review</h1>
+      <p>Recorded meeting · 58 minutes · 4 participants</p>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Transcript</h2>
+    <div id="scrollToTargetTargetedFocusZone" data-is-scrollable="true">
+      <div class="ms-List" role="list"><div class="ms-List-surface"></div></div>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  const people = [
+    { name: 'Maya Stein', init: 'MS', color: '#2e7d5b' },
+    { name: 'Daniel Okafor', init: 'DO', color: '#8a4fd3' },
+    { name: 'Priya Kapoor', init: 'PK', color: '#c2410c' },
+    { name: 'Luca Bianchi', init: 'LB', color: '#1d6fd6' },
+  ];
+  const lines = [
+    'Okay, I think everyone is here, so let\'s get started.',
+    'Thanks. I shared the roadmap draft yesterday, did everyone get a chance to look at it?',
+    'Yes, I went through it this morning.',
+    'Mostly. I have a couple of questions about the timeline for the mobile release.',
+    'Sure, let\'s start there.',
+    'The main concern is that the beta and the localization work overlap in September.',
+    'Right. We could move localization to October without affecting the launch date.',
+    'That works for my team.',
+    'Can we also confirm who owns the onboarding redesign?',
+    'I can take that, with design support from Luca.',
+    'Happy to help. I\'ll set up a kickoff next week.',
+    'Great. Next topic is the customer feedback from the last survey.',
+    'The top request is still offline support.',
+    'How big is that effort, roughly?',
+    'Probably two sprints for a first version, if we limit it to read-only.',
+    'Let\'s put it on the list for Q4 and revisit after the beta.',
+    'Agreed.',
+    'One more thing: the analytics dashboard needs an owner too.',
+    'I\'ll check with the data team and come back to you by Friday.',
+    'Perfect. I\'ll send a summary with the action items after the call.',
+  ];
+  const TOTAL = 240, WINDOW = 18, EST = 70;
+  const rows = [{ kind: 'event', name: 'Maya Stein', action: 'started transcription' }];
+  let t = 2, prev = -1, seed = 7;
+  const rand = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+  const fmt = (s) => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
+  for (let i = 1; i < TOTAL - 1; i++) {
+    const p = i <= 20 ? [0, 1, 2, 3, 0, 3, 1, 2, 3, 2, 3, 0, 1, 0, 1, 0, 2, 3, 1, 0][i - 1] : (rand() < 0.6 ? Math.floor(rand() * 4) : Math.max(prev, 0));
+    rows.push({ kind: 'line', p, header: p !== prev, ts: fmt(t), text: lines[(i - 1) % lines.length] });
+    prev = p; t += 4 + Math.floor(rand() * 20);
+  }
+  rows.push({ kind: 'event', name: 'Maya Stein', action: 'stopped transcription' });
+
+  const container = document.getElementById('scrollToTargetTargetedFocusZone');
+  const surface = container.querySelector('.ms-List-surface');
+  function cell(i) {
+    const r = rows[i], c = document.createElement('div');
+    c.className = 'ms-List-cell';
+    c.setAttribute('data-list-index', i);
+    const item = document.createElement('div');
+    item.setAttribute('role', 'listitem'); item.setAttribute('aria-setsize', TOTAL); item.setAttribute('aria-posinset', i + 1);
+    c.appendChild(item);
+    if (r.kind === 'event') {
+      c.className = 'ms-List-cell evt';
+      const e = document.createElement('div'); e.id = 'sub-entry-' + i;
+      const p = document.createElement('p'); p.textContent = r.name;
+      e.append(p, document.createTextNode(' ' + r.action)); item.appendChild(e);
+      return c;
+    }
+    const who = people[r.p];
+    if (r.header) {
+      c.classList.add('first');
+      const av = document.createElement('div'); av.className = 'av'; av.style.background = who.color; av.textContent = who.init;
+      const h = document.createElement('div'); h.className = 'hdr';
+      const s = document.createElement('span'); s.setAttribute('data-transcript-copy-field', 'speaker'); s.textContent = who.name;
+      const ts = document.createElement('span'); ts.setAttribute('data-transcript-copy-field', 'timestamp'); ts.textContent = r.ts;
+      h.append(s, ts); item.append(av, h);
+    }
+    const tx = document.createElement('div'); tx.setAttribute('data-transcript-copy-field', 'text'); tx.textContent = r.text;
+    item.appendChild(tx);
+    return c;
+  }
+  const spacer = (n) => { const d = document.createElement('div'); d.className = 'ms-List-page'; d.style.height = n * EST + 'px'; return d; };
+  function render() {
+    let start = Math.max(0, Math.min(TOTAL - WINDOW, Math.floor(container.scrollTop / EST) - 2));
+    const page = document.createElement('div'); page.className = 'ms-List-page';
+    for (let i = start; i < start + WINDOW; i++) page.appendChild(cell(i));
+    surface.replaceChildren(spacer(start), page, spacer(TOTAL - start - WINDOW));
+  }
+  let timer; container.addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(render, 80); });
+  render();
+})();
+</script>
+</body>
+</html>

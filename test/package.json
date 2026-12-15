@@ -1,0 +1,12 @@
+{
+  "name": "transcript-export-tests",
+  "private": true,
+  "description": "Dev-only tests for the Transcript export extension (not shipped).",
+  "scripts": {
+    "test": "node run-tests.js",
+    "icons": "node make-icons.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}
