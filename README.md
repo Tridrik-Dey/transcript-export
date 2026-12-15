@@ -107,3 +107,7 @@ cd test
 npm install
 node run-tests.js
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 Tridrik Dey. Transcript export is an independent project and is not made or endorsed by Microsoft.
